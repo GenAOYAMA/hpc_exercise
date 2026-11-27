@@ -127,7 +127,7 @@ int main(const int argc, const char** argv)
 			t.end();	//時間計測終了
 			std::cout << "|time   " << i << "|" << t.getLastTime() << "|" << std::endl;
 		}
-		std::cout << "|time avg|" << t.getAvgTime() << "|" << std::endl << std::endl;
+		std::cout << "|time avg|" << t.getAvgTime() << "|" << std::endl << std::endl;//1回目は除いてる
 
 		//行列の中身を表示．邪魔になったらコメントアウトすること．
 		a.show();
@@ -146,7 +146,7 @@ int main(const int argc, const char** argv)
 	if (exercise == 2)
 	{
 		//コンパイルオプションを変えることに慣れる問題．空欄埋めはない．
-		const int default_loop = 100;
+		const int default_loop = 500;
 		const int default_size = 512;
 
 		const int loop = (arg_loop == 0) ? default_loop : arg_loop;
@@ -173,7 +173,7 @@ int main(const int argc, const char** argv)
 		}
 		std::cout << "|option|time [ms]|" << std::endl;
 		std::cout << "|------|---------|" << std::endl;
-		std::cout << "|-Oxxxx|" << t.getAvgTime() << "|" << std::endl;
+		std::cout << "|-O|" << t.getAvgTime() << "|" << std::endl;
 
 		return 0;
 	}
