@@ -59,3 +59,52 @@ exercise 2: loop = 500, size = 512
 |-Ofast(mtune=native)|6.3375|
 
 何度か実行したが、O1が最も速い傾向になった。512*512の行列積の計算程度では基本的な最適化で十分に速くなると考えられる。
+
+# 課題3
+```
+y.data[i] = 3.f * ((v * v * v * (v * (v * (v + 1.f) + 1.f) + 1.f)) + 1.f);
+```
+と、くくった。コンパイルオプションは-O0で、
+
+exercise 3: loop = 100000, size = 64
+
+|method|time [ms]|
+|------|---------|
+|before|0.0227563|
+|after |0.00957787|
+
+info:
+default parameter: default_loop = 100000, default_size = 64
+diff from ans: 1.63106e-13
+
+となった。素朴なコンパイルではコードの最適化も有効であると分かる。
+
+# 課題4
+コンパイルオプションは-O0で、mtune=nativeはつけていない。
+
+**before(定数項を毎回計算):**
+```
+for (int i = 0; i < s; i++)
+{
+	//計算 ansに書き込み
+	ans.data[i] = (2.f * (float)M_PI + std::sqrt(5.f) + 0.5f * 0.5f) * x.data[i];
+}
+```
+**after(定数項を事前に計算):**
+```
+const float c = 2.f * (float)M_PI + std::sqrt(5.f) + 0.5f * 0.5f;
+for (int i = 0; i < s; i++)
+{
+	//計算 y(ansと同義)に書き込み
+	y.data[i] = c * x.data[i];
+}
+```
+exercise 4: loop = 10000, size = 64　で、
+
+|method |time [ms]|
+|-------|---------|
+|inline |0.0110413|
+|precomp|0.00340449|
+
+となった。最初は(float)sqrtを使ったが差が出なく、std::sqrtを使うと差が出た。この場合、定数項は素朴に計算され、コードによって速度に差が出ることが分かった。
+

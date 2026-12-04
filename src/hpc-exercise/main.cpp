@@ -239,7 +239,7 @@ int main(const int argc, const char** argv)
 			{
 				//計算 yに書き込み
 				const float v = x.data[i];
-				//y.data[i] = XXXXXXXX;
+				y.data[i] = 3.f * ((v * v * v * (v * (v * (v + 1.f) + 1.f) + 1.f)) + 1.f);
 			}
 			t.end();
 			//std::cout << "after : time: " << t.getLastTime() << " ms" << std::endl;
@@ -290,7 +290,7 @@ int main(const int argc, const char** argv)
 			for (int i = 0; i < s; i++)
 			{
 				//計算 ansに書き込み
-				//ans.data[i] = XXXXXXXX
+				ans.data[i] = (2.f * (float)M_PI + std::sqrt(5.f) + 0.5f * 0.5f) * x.data[i];
 			}
 
 			t.end();
@@ -306,11 +306,11 @@ int main(const int argc, const char** argv)
 			//先に計算する場合
 			t.start();
 			const int s = x.rows * x.cols;
-			//XXXXXXXX //定数値を計算
+			const float c = 2.f * (float)M_PI + std::sqrt(5.f) + 0.5f * 0.5f;
 			for (int i = 0; i < s; i++)
 			{
 				//計算 yに書き込み
-				//y.data[i] = XXXXXXXX;
+				y.data[i] = c * x.data[i];
 			}
 			t.end();
 			//std::cout << "after : time: " << t.getLastTime() << " ms" << std::endl;
